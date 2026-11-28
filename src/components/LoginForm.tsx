@@ -3,9 +3,10 @@ import { login } from "../api/auth"
 
 type loginFormProps = {
   setLoginFormVisibility: React.Dispatch<React.SetStateAction<boolean>>
+  setAccessToken: React.Dispatch<React.SetStateAction<string | null>>
 }
 
-function LoginForm({ setLoginFormVisibility }: loginFormProps) {
+function LoginForm({ setLoginFormVisibility, setAccessToken }: loginFormProps) {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setLoadingState] = useState(false)
 
@@ -43,8 +44,8 @@ function LoginForm({ setLoginFormVisibility }: loginFormProps) {
         return
       }
       const loginResponse = await login(email, password)
-      const accessToken = loginResponse.accessToken
-      const tokenType = loginResponse.tokenType
+      setAccessToken(loginResponse.accessToken)
+      setLoginFormVisibility(false)
 
       //do something with accessToken and tokenType
     } catch (error) {
