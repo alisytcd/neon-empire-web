@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react"
 import { login } from "../api/auth"
+import { setToken } from "../auth/tokenStore"
 
 type loginFormProps = {
   setLoginFormVisibility: React.Dispatch<React.SetStateAction<boolean>>
-  setAccessToken: React.Dispatch<React.SetStateAction<string | null>>
 }
 
-function LoginForm({ setLoginFormVisibility, setAccessToken }: loginFormProps) {
+function LoginForm({ setLoginFormVisibility }: loginFormProps) {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setLoadingState] = useState(false)
 
@@ -44,7 +44,7 @@ function LoginForm({ setLoginFormVisibility, setAccessToken }: loginFormProps) {
         return
       }
       const loginResponse = await login(email, password)
-      setAccessToken(loginResponse.accessToken)
+      setToken(loginResponse.accessToken)
       setLoginFormVisibility(false)
 
       //do something with accessToken and tokenType
