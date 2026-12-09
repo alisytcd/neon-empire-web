@@ -2,13 +2,22 @@ import bandLogoImage from "../assets/images/NE_Butterfly_Metal.png"
 
 type HeaderProps = {
   setLoginFormVisibility: React.Dispatch<React.SetStateAction<boolean>>
+  isLoggedIn: boolean
+  logoutUser: () => void
+}
+
+type LogoutButtonProps = {
+  logoutUser: () => void
 }
 
 type LoginButtonProps = {
   showLoginForm: () => void
 }
-
-function Header({ setLoginFormVisibility }: HeaderProps) {
+function Header({
+  setLoginFormVisibility,
+  isLoggedIn,
+  logoutUser,
+}: HeaderProps) {
   const showLoginForm = () => {
     setLoginFormVisibility(true)
   }
@@ -17,7 +26,11 @@ function Header({ setLoginFormVisibility }: HeaderProps) {
     <header className="header">
       <MerchStoreLink />
       <BandLogo />
-      <LoginButton showLoginForm={showLoginForm} />
+      {isLoggedIn ? (
+        <LogoutButton logoutUser={logoutUser}></LogoutButton>
+      ) : (
+        <LoginButton showLoginForm={showLoginForm} />
+      )}
     </header>
   )
 }
@@ -47,6 +60,20 @@ function LoginButton({ showLoginForm }: LoginButtonProps) {
         }}
       >
         Login
+      </button>
+    </nav>
+  )
+}
+
+function LogoutButton({ logoutUser }: LogoutButtonProps) {
+  return (
+    <nav className="navigation">
+      <button
+        onClick={() => {
+          logoutUser()
+        }}
+      >
+        Logout
       </button>
     </nav>
   )
