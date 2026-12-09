@@ -46,8 +46,6 @@ function LoginForm({ setLoginFormVisibility }: loginFormProps) {
       const loginResponse = await login(email, password)
       setToken(loginResponse.accessToken)
       setLoginFormVisibility(false)
-
-      //do something with accessToken and tokenType
     } catch (error) {
       //since we could have errors be something went wrong" , or new Error("something went wrong")
       //we want to first check if it's an instance of Error, and extract the error.message for our setter,
