@@ -73,12 +73,12 @@ function LoginForm({ setLoginFormVisibility }: loginFormProps) {
   }, [])
 
   return (
-    <dialog className="loginModal" ref={dialogRef} onClose={closeLoginForm}>
+    <dialog className="inputModal" ref={dialogRef} onClose={closeLoginForm}>
       <div className="modalContent">
         <div className="modalHeader">
           <h2>Login</h2>
           <button
-            className="loginCloseButton"
+            className="inputModalCloseButton"
             type="button"
             onClick={() => dialogRef.current?.close()}
           >
@@ -101,7 +101,7 @@ function LoginForm({ setLoginFormVisibility }: loginFormProps) {
           <p>
             Forgot password? Click <a href="#">here.</a>
           </p>
-          {error != null && <p>{error}</p>}
+          {error != null && <p className="standardErrorText">{error}</p>}
         </form>
       </div>
     </dialog>
