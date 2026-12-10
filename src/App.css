@@ -221,7 +221,7 @@ dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.7);
 }
 
-.loginModal {
+.inputModal {
   border: none;
   background-color: rgba(0, 0, 0);
   color: #e8e6f0;
@@ -246,7 +246,7 @@ dialog::backdrop {
   gap: 12px;
 }
 
-.loginCloseButton {
+.inputModalCloseButton {
   position: absolute;
   top: 5px;
   right: 5px;
@@ -270,6 +270,11 @@ dialog::backdrop {
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.standardErrorText {
+  color: #d82511;
+  margin-top: 2px;
 }
 
 @media (max-width: 768px) {
@@ -330,7 +335,7 @@ button:disabled {
     grid-area: tickets;
   }
 
-  .loginModal {
+  .inputModal {
     width: fit-content;
   }
 }

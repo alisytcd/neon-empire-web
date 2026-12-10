@@ -1,4 +1,5 @@
 import { getToken, clearToken } from "../auth/tokenStore"
+import { InvalidInputError } from "../api/InvalidInputError"
 
 export async function makeRequest<T>(
   url: string,
@@ -37,6 +38,12 @@ export async function makeRequest<T>(
     }
   } else if (response.status === 403) {
     throw new Error("Access Forbidden.")
+  } else if (response.status === 400) {
+    const responseJson = await response.json()
+    throw new InvalidInputError(
+      "Please fix input field(s)",
+      responseJson.fields,
+    )
   } else {
     throw new Error("Something went wrong. Please try again later.")
   }
