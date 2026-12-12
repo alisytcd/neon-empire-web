@@ -1,14 +1,24 @@
 import { useEffect, useState } from "react"
-import { fetchShows, createShow } from "../api/shows"
+import { fetchShows, createShow, updateShow } from "../api/shows"
 import type { Show } from "../api/shows"
 import { getToken, subscribe } from "../auth/tokenStore"
 import type { Listener } from "../auth/tokenStore"
 import ShowForm from "./ShowForm"
-import type { CreateShow } from "./ShowForm"
+import type { ShowFormFields } from "../api/shows"
+
+type ShowFormState =
+  | { formAction: "create" }
+  | { formAction: "closed" }
+  | { formAction: "editing"; show: Show }
+
 function Shows() {
   const [shows, setShows] = useState<Show[]>([])
   const [error, setError] = useState<string | null>(null)
-  const [showFormVisibile, setShowFormVisibility] = useState(false)
+
+  const [showFormState, setShowFormState] = useState<ShowFormState>({
+    formAction: "closed",
+  })
+
   const [isLoggedIn, setLoggedIn] = useState(getToken() !== null)
 
   const listener: Listener = (token) => {
@@ -21,9 +31,13 @@ function Shows() {
     return subscription
   }, [])
 
-  const onSubmitShowForm = async (values: CreateShow) => {
-    await createShow(values)
-    setShowFormVisibility(false)
+  const onSubmitShowForm = async (values: ShowFormFields) => {
+    if (showFormState.formAction === "editing") {
+      await updateShow(values, showFormState.show.id)
+    } else {
+      await createShow(values)
+    }
+    setShowFormState({ formAction: "closed" })
     getShows()
   }
 
@@ -34,6 +48,10 @@ function Shows() {
       year: "numeric",
       timeZone: "UTC",
     })
+  }
+
+  const onFormClose = () => {
+    setShowFormState({ formAction: "closed" })
   }
 
   async function getShows() {
@@ -54,15 +72,27 @@ function Shows() {
   }, [])
 
   const displayCreateForm = () => {
-    setShowFormVisibility(true)
+    setShowFormState({ formAction: "create" })
+  }
+
+  const displayEditForm = (show: Show) => {
+    setShowFormState({ formAction: "editing", show: show })
   }
 
   return (
     <>
-      {showFormVisibile && (
+      {showFormState.formAction !== "closed" && (
         <ShowForm
           onSubmitShowForm={onSubmitShowForm}
-          setShowFormVisibility={setShowFormVisibility}
+          onFormClose={onFormClose}
+          label={
+            showFormState.formAction === "create" ? "Add Show" : "Update Show"
+          }
+          defaultValues={
+            showFormState.formAction === "editing"
+              ? showFormState.show
+              : undefined
+          }
         />
       )}
       <div className="shows">
@@ -73,7 +103,9 @@ function Shows() {
         ) : (
           <div className="showsList">
             {isLoggedIn && (
-              <button onClick={displayCreateForm}>Add New Show</button>
+              <button className="adminButton" onClick={displayCreateForm}>
+                Add New Show
+              </button>
             )}
             {shows.map((show) => {
               return (
@@ -84,6 +116,16 @@ function Shows() {
                   <a className="showTicketLink" href="#">
                     Get Tickets ↗{" "}
                   </a>
+                  {isLoggedIn && (
+                    <button
+                      className="adminButton"
+                      onClick={() => {
+                        displayEditForm(show)
+                      }}
+                    >
+                      Edit
+                    </button>
+                  )}
                 </div>
               )
             })}

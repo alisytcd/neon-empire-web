@@ -44,6 +44,8 @@ export async function makeRequest<T>(
       "Please fix input field(s)",
       responseJson.fields,
     )
+  } else if (response.status === 404) {
+    throw new Error("This item could not be found. It may have been deleted.")
   } else {
     throw new Error("Something went wrong. Please try again later.")
   }

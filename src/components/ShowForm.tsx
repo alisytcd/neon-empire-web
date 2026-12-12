@@ -1,24 +1,25 @@
 import { InvalidInputError } from "../api/InvalidInputError"
-import type { Show } from "../api/shows"
+import type { ShowFormFields } from "../api/shows"
 import { useEffect, useRef, useState } from "react"
 
 export type ShowFormProps = {
-  onSubmitShowForm: (values: CreateShow) => Promise<void>
-  setShowFormVisibility: React.Dispatch<React.SetStateAction<boolean>>
+  onSubmitShowForm: (values: ShowFormFields) => Promise<void>
+  onFormClose: () => void
+  label: string
+  defaultValues?: ShowFormFields
 }
 
-export type CreateShow = Omit<Show, "id">
-
-function ShowForm({ onSubmitShowForm, setShowFormVisibility }: ShowFormProps) {
+function ShowForm({
+  onSubmitShowForm,
+  onFormClose,
+  label,
+  defaultValues,
+}: ShowFormProps) {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setLoadingState] = useState(false)
   const [inputErrors, setInputErrors] = useState<Record<string, string>>({})
   //in order to be able to call the methods of HTMLDialogElement, we need aceess to its ref
   const dialogRef = useRef<HTMLDialogElement>(null)
-
-  const closeShowForm = () => {
-    setShowFormVisibility(false)
-  }
 
   const handleSubmit = async (
     submitEvent: React.SubmitEvent<HTMLFormElement>,
@@ -59,7 +60,11 @@ function ShowForm({ onSubmitShowForm, setShowFormVisibility }: ShowFormProps) {
         setError("Unable to process input. Please try again.")
         return
       }
-      const formValues: CreateShow = { city: city, venue: venue, date: date }
+      const formValues: ShowFormFields = {
+        city: city,
+        venue: venue,
+        date: date,
+      }
       await onSubmitShowForm(formValues)
     } catch (error) {
       //since we could have errors be "something went wrong" , or new Error("something went wrong")
@@ -94,10 +99,10 @@ function ShowForm({ onSubmitShowForm, setShowFormVisibility }: ShowFormProps) {
   }, [])
 
   return (
-    <dialog className="inputModal" ref={dialogRef} onClose={closeShowForm}>
+    <dialog className="inputModal" ref={dialogRef} onClose={onFormClose}>
       <div className="modalContent">
         <div className="modalHeader">
-          <h2>Add Show</h2>
+          <h2>{label}</h2>
           <button
             className="inputModalCloseButton"
             type="button"
@@ -109,14 +114,24 @@ function ShowForm({ onSubmitShowForm, setShowFormVisibility }: ShowFormProps) {
         <form onSubmit={handleSubmit}>
           <div className="inputField">
             <label htmlFor="city">City : </label>
-            <input id="city" name="city" required />
+            <input
+              id="city"
+              name="city"
+              required
+              defaultValue={defaultValues?.city}
+            />
             {inputErrors.city && (
               <p className="standardErrorText">{inputErrors.city}</p>
             )}
           </div>
           <div className="inputField">
             <label htmlFor="venue">Venue : </label>
-            <input id="venue" name="venue" required />
+            <input
+              id="venue"
+              name="venue"
+              required
+              defaultValue={defaultValues?.venue}
+            />
             {inputErrors.venue && (
               <p className="standardErrorText">{inputErrors.venue}</p>
             )}
@@ -129,6 +144,7 @@ function ShowForm({ onSubmitShowForm, setShowFormVisibility }: ShowFormProps) {
               type="date"
               min={getTodayDateString()}
               required
+              defaultValue={defaultValues?.date}
             />
             {inputErrors.date && (
               <p className="standardErrorText">{inputErrors.date}</p>
@@ -136,7 +152,7 @@ function ShowForm({ onSubmitShowForm, setShowFormVisibility }: ShowFormProps) {
           </div>
 
           <button type="submit" disabled={isLoading}>
-            Add Show
+            {label}
           </button>
           {error != null && <p className="standardErrorText">{error}</p>}
         </form>
