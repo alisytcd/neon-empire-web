@@ -70,7 +70,7 @@ button:hover {
 
 .show {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr auto;
   align-items: center;
   padding: 20px 0px;
 }
