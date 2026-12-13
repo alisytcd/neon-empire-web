@@ -1,5 +1,4 @@
 import { makeRequest } from "./httpRequestHelper"
-import type { CreateShow } from "../components/ShowForm"
 
 export type Show = {
   id: number
@@ -7,13 +6,14 @@ export type Show = {
   city: string
   date: string
 }
+export type ShowFormFields = Omit<Show, "id">
 
 export async function fetchShows(): Promise<Show[]> {
   const data = await makeRequest<Show[]>("/content/shows")
   return data
 }
 
-export async function createShow(showValues: CreateShow): Promise<Show> {
+export async function createShow(showValues: ShowFormFields): Promise<Show> {
   const request = {
     venue: showValues.venue,
     city: showValues.city,
@@ -29,5 +29,27 @@ export async function createShow(showValues: CreateShow): Promise<Show> {
     body: requestJson,
   }
   const data = await makeRequest<Show>("/content/shows", options)
+  return data
+}
+
+export async function updateShow(
+  showValues: ShowFormFields,
+  showId: number,
+): Promise<Show> {
+  const request = {
+    venue: showValues.venue,
+    city: showValues.city,
+    date: showValues.date,
+  }
+
+  const requestJson = JSON.stringify(request)
+  const options = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: requestJson,
+  }
+  const data = await makeRequest<Show>(`/content/shows/${showId}`, options)
   return data
 }
