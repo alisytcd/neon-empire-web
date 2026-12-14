@@ -74,7 +74,9 @@ function ConfirmationModal({
         </button>
         <p className="confirmationMessage">{message}</p>
         <div className="confirmationButtons">
-          <button onClick={handleConfirm}>Confirm</button>
+          <button onClick={handleConfirm} disabled={isLoading}>
+            Confirm
+          </button>
           <button onClick={onCloseModal}>Cancel</button>
         </div>
         {error && <p className="standardErrorText">{error}</p>}

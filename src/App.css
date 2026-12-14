@@ -70,7 +70,7 @@ button:hover {
 
 .show {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
   align-items: center;
   padding: 20px 0px;
 }
@@ -358,8 +358,12 @@ button:disabled {
     grid-area: tickets;
   }
 
-  .adminButton {
+  .adminButton #editButton {
     grid-area: edit;
+  }
+
+  .adminButton #deleteButton {
+    grid-area: delete;
   }
 
   .inputModal {

@@ -118,8 +118,12 @@ function Shows() {
             onCloseModal={onCloseModal}
             label="Delete Show"
             message={
-              "Are you sure you want to delete show with id:" +
-              modalState.show.id
+              "Are you sure you want to delete this show?\nVenue: " +
+              modalState.show.venue +
+              ". \nCity: " +
+              modalState.show.city +
+              ". \n Date: " +
+              formatShowDate(modalState.show.date)
             }
           />
         )}
@@ -147,6 +151,7 @@ function Shows() {
                   {isLoggedIn && (
                     <button
                       className="adminButton"
+                      id="editButton"
                       onClick={() => {
                         displayEditForm(show)
                       }}
@@ -157,11 +162,12 @@ function Shows() {
                   {isLoggedIn && (
                     <button
                       className="adminButton"
+                      id="deleteButton"
                       onClick={() => {
                         displayConfirmationModal(show)
                       }}
                     >
-                      Edit
+                      Delete
                     </button>
                   )}
                 </div>
