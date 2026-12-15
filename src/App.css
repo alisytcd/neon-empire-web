@@ -299,6 +299,20 @@ button:disabled {
   margin-top: 2px;
 }
 
+.confirmationMessage {
+  white-space: pre-line;
+}
+
+.addShowButton {
+  margin-left: auto;
+}
+
+.editButton {
+  margin-left: 5px;
+}
+.deleteButton {
+  margin-left: 5px;
+}
 @media (max-width: 768px) {
   .bandLogo img {
     width: 45px;
@@ -337,7 +351,7 @@ button:disabled {
     grid-template-areas:
       "venue date"
       "city tickets"
-      ". edit";
+      "edit delete";
   }
 
   .showVenue {
@@ -358,12 +372,15 @@ button:disabled {
     grid-area: tickets;
   }
 
-  .adminButton #editButton {
+  .editButton {
     grid-area: edit;
+    justify-self: start;
+    margin-left: 0px;
   }
 
-  .adminButton #deleteButton {
+  .deleteButton {
     grid-area: delete;
+    margin-left: 0px;
   }
 
   .inputModal {

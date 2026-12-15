@@ -135,7 +135,10 @@ function Shows() {
         ) : (
           <div className="showsList">
             {isLoggedIn && (
-              <button className="adminButton" onClick={displayCreateForm}>
+              <button
+                className="adminButton addShowButton"
+                onClick={displayCreateForm}
+              >
                 Add New Show
               </button>
             )}
@@ -150,8 +153,7 @@ function Shows() {
                   </a>
                   {isLoggedIn && (
                     <button
-                      className="adminButton"
-                      id="editButton"
+                      className="adminButton editButton"
                       onClick={() => {
                         displayEditForm(show)
                       }}
@@ -161,8 +163,7 @@ function Shows() {
                   )}
                   {isLoggedIn && (
                     <button
-                      className="adminButton"
-                      id="deleteButton"
+                      className="adminButton deleteButton"
                       onClick={() => {
                         displayConfirmationModal(show)
                       }}
