@@ -53,3 +53,13 @@ export async function updateShow(
   const data = await makeRequest<Show>(`/content/shows/${showId}`, options)
   return data
 }
+
+export async function deleteShow(showId: number): Promise<void> {
+  const options = {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }
+  await makeRequest<void>(`/content/shows/${showId}`, options)
+}
