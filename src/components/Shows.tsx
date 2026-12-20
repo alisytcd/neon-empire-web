@@ -148,9 +148,18 @@ function Shows() {
                   <p className="showVenue"> {show.venue} </p>
                   <p className="showCity"> {show.city} </p>
                   <p className="showDate"> {formatShowDate(show.date)}</p>
-                  <a className="showTicketLink" href="#">
-                    Get Tickets ↗{" "}
-                  </a>
+                  {show.ticketLink ? (
+                    <a
+                      className="showTicketLink"
+                      target="_blank"
+                      href={show.ticketLink}
+                    >
+                      Get Tickets ↗{" "}
+                    </a>
+                  ) : (
+                    <p className="showTicketLinkTBA">Tickets TBA</p>
+                  )}
+
                   {isLoggedIn && (
                     <button
                       className="adminButton editButton"
