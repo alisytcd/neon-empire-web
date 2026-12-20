@@ -46,6 +46,7 @@ function ShowForm({
       const venue = formData.get("venue")
       const date = formData.get("date")
       const city = formData.get("city")
+      const ticketLink = formData.get("ticketLink")
 
       //narrowing types, as FormData.get() returns a FormDataEntryValue | null
       //which could be a string, file or null. And as the submit function expects two strings and a date, we need
@@ -55,7 +56,8 @@ function ShowForm({
       if (
         typeof city !== "string" ||
         typeof venue !== "string" ||
-        typeof date !== "string"
+        typeof date !== "string" ||
+        typeof ticketLink !== "string"
       ) {
         setError("Unable to process input. Please try again.")
         return
@@ -64,6 +66,7 @@ function ShowForm({
         city: city,
         venue: venue,
         date: date,
+        ticketLink: ticketLink,
       }
       await onSubmitShowForm(formValues)
     } catch (error) {
@@ -148,6 +151,18 @@ function ShowForm({
             />
             {inputErrors.date && (
               <p className="standardErrorText">{inputErrors.date}</p>
+            )}
+          </div>
+          <div className="inputField">
+            <label htmlFor="ticketLink">Tickets Link : </label>
+            <input
+              id="ticketLink"
+              name="ticketLink"
+              type="url"
+              defaultValue={defaultValues?.ticketLink ?? ""}
+            />
+            {inputErrors.ticketLink && (
+              <p className="standardErrorText">{inputErrors.ticketLink}</p>
             )}
           </div>
 

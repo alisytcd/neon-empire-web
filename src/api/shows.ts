@@ -5,6 +5,7 @@ export type Show = {
   venue: string
   city: string
   date: string
+  ticketLink: string | null
 }
 export type ShowFormFields = Omit<Show, "id">
 
@@ -18,6 +19,7 @@ export async function createShow(showValues: ShowFormFields): Promise<Show> {
     venue: showValues.venue,
     city: showValues.city,
     date: showValues.date,
+    ticketLink: showValues.ticketLink,
   }
 
   const requestJson = JSON.stringify(request)
@@ -40,6 +42,7 @@ export async function updateShow(
     venue: showValues.venue,
     city: showValues.city,
     date: showValues.date,
+    ticketLink: showValues.ticketLink,
   }
 
   const requestJson = JSON.stringify(request)

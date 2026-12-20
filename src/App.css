@@ -313,6 +313,9 @@ button:disabled {
 .deleteButton {
   margin-left: 5px;
 }
+.showTicketLinkTBA {
+  justify-self: end;
+}
 @media (max-width: 768px) {
   .bandLogo img {
     width: 45px;
